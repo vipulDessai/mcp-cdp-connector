@@ -1,7 +1,7 @@
 {
     "name": "mcp-cdp-connector",
     "version": "1.1.0",
-    "description": "CDP live-debug tooling and optional MCP server: launch Chrome with a per-project profile, attach to the running app, query live state and record console output.",
+    "description": "Let AI see your webpage. Chrome CDP for MCP agents to live-debug a webpage running in chrome",
     "type": "module",
     "main": "./src/bridge.mjs",
     "types": "./src/bridge.d.ts",
