@@ -197,3 +197,34 @@ Useful when running the same tool in CI or on another machine:
 | `LIVE_CONFIG` | config file path |
 
 Precedence: CLI flags > `LIVE_*` env vars > `live.config.mjs` > defaults.
+
+### Examples
+
+```bash
+# use a specific Chrome/Edge binary on this machine
+LIVE_CHROME="/usr/bin/google-chrome" npm run live
+
+# run a second isolated session for the same repo on another port
+LIVE_ID="my-app-alt" LIVE_DEBUG_PORT=9230 npm run live
+
+# attach to a session started elsewhere
+LIVE_ENDPOINT="http://127.0.0.1:9223" npm run live:q -- --eval "typeof window.__live"
+
+# point the CLI at another repo's config when cwd is not that repo
+LIVE_CONFIG="/path/to/other-repo/live.config.mjs" npx mcp-cdp query --only store --json
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:LIVE_CHROME = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+npm run live
+
+# second isolated session for the same repo
+$env:LIVE_ID = 'my-app-alt'
+$env:LIVE_DEBUG_PORT = '9230'
+npm run live
+```
+
+Inline environment variables are read per command; PowerShell variables persist for the
+rest of that terminal session, so `Remove-Item Env:LIVE_ID, Env:LIVE_DEBUG_PORT` when done.

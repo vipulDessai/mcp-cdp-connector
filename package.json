@@ -44,5 +44,9 @@
         "live-debug",
         "mcp"
     ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/vipulDessai/mcp-cdp-connector.git"
+    },
     "license": "ISC"
 }
